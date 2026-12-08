@@ -20,6 +20,20 @@ def shipping(subtotal):
     return 0 if subtotal >= 50 else 4.95
 
 
+def bulk_discount(quantity):
+    """Return the discount percent for buying `quantity` items.
+
+    0% below 10 items, 5% from 10 items, 10% from 50 items.
+    """
+    if quantity < 0:
+        raise ValueError("quantity must not be negative")
+    if quantity >= 50:
+        return 10
+    if quantity >= 10:
+        return 5
+    return 0
+
+
 def add_vat(amount, rate=21):
     """Return `amount` including VAT at `rate` percent, rounded to 2 decimals."""
     if amount < 0:
