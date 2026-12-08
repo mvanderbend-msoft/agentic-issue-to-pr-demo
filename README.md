@@ -5,7 +5,7 @@ Demo: an agent implements an issue and opens the PR itself. Copilot code review 
 ```
 issue + label "agent"
    └─ issue-implement (gh aw)  → code + tests, PR → feature/pricing-v2 (auto-merge on)
-        └─ ruleset on feature/pricing-v2: 1 approval required + Copilot code review auto-requested
+        └─ ruleset on feature/**: 1 approval required + Copilot code review auto-requested
              └─ Copilot approves → GitHub auto-merges into feature/pricing-v2
 ```
 
@@ -21,7 +21,7 @@ issue + label "agent"
 
 1. **Repo settings → General:** enable *Allow auto-merge* and *Automatically delete head branches*.
 2. **Branch** `feature/pricing-v2`, created from `main`.
-3. **Ruleset** `feature-branches` (target exactly `refs/heads/feature/pricing-v2`, not `feature/**`, because the agent's own head branch must stay pushable):
+3. **Ruleset** `feature-branches` (target `refs/heads/feature/**`):
    - *Require a pull request before merging*, 1 approval
    - *Automatically request Copilot code review* (with *Review new pushes*)
 4. **Settings → Copilot → Code review → Approvals:**
@@ -51,4 +51,6 @@ Then watch the run, the PR, the Copilot review and the merge into `feature/prici
 | PRs created with `GITHUB_TOKEN` don't trigger `ci.yml` | Solved by the same PAT. You could now also make `test` a required check |
 | Copilot leaves comments instead of approving | No merge. The PR waits for a human, which is what you want |
 | gh-aw marks the PR *caution* (threat detection or protected files) | Auto-merge stays off |
+| The agent names its work branch `feature/...` and the `feature/**` ruleset blocks the push. gh-aw then falls back to an issue | `allowed-branches: ["agent/*"]` plus a prompt rule: work branches are `agent/<topic>` |
+| `Closes #N` doesn't close the issue, because GitHub only closes issues on merges into the default branch | The issue closes when `feature/pricing-v2` merges into `main` |
 | Changes to `.github/` count as protected files | The agent only changes `src/` and `tests/` |

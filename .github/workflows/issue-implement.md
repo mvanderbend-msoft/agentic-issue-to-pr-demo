@@ -40,6 +40,7 @@ safe-outputs:
   github-token: ${{ secrets.GH_AW_PR_TOKEN }}
   create-pull-request:
     base-branch: feature/pricing-v2
+    allowed-branches: ["agent/*"]  # the feature/** ruleset blocks direct pushes, so work branches use agent/*
     draft: false          # Copilot review and auto-merge skip drafts
     auto-merge: true      # GitHub merges once the required approval is in
     title-prefix: "[agent] "
@@ -69,5 +70,6 @@ Implement issue #${{ github.event.issue.number }} in ${{ github.repository }}.
 
 ## 3. Open the pull request
 Call `create_pull_request` with:
+- branch `agent/<short-kebab-topic>` (for example `agent/add-vat-helper`). Never use `feature/...`: that prefix is protected.
 - a short title that says what changed,
 - a body with: what changed, how it was tested (the pytest result), and `Closes #${{ github.event.issue.number }}`.
