@@ -42,6 +42,7 @@ safe-outputs:
     auto-merge: true      # GitHub merges once the required approval is in
     title-prefix: "[agent] "
     labels: [agent]
+    reviewers: [copilot]  # rulesets don't auto-request Copilot on bot-created PRs
   add-comment:
     max: 1
 

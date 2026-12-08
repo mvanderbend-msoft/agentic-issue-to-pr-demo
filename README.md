@@ -24,12 +24,12 @@ issue + label "agent"
 3. **Ruleset** `feature-branches` (target `refs/heads/feature/**`):
    - *Require a pull request before merging*, 1 approval
    - *Automatically request Copilot code review* (with *Review new pushes*)
-4. **Settings → Copilot → Code review → Auto-approval:**
-   - *Allow Copilot to approve pull requests*: on
-   - *Allow Copilot approvals to count toward merge requirements*: on
-   - Optional *File paths*, e.g. `src/**` and `tests/**`. Only PRs that touch these files can be approved by Copilot.
+4. **Settings → Copilot → Code review → Approvals:**
+   - *Allow Copilot to approve pull requests*: on. Copilot approvals then count toward merge requirements.
+   - Optional *Limit approvals to certain file paths*, e.g. `src/**` and `tests/**`. Copilot can then only approve PRs that touch these paths.
 5. **Org repos:** the org/enterprise policy *Count Copilot approvals toward merge requirements* must be on for this repo.
-6. `gh label create agent`
+6. **Settings → Actions → General:** enable *Allow GitHub Actions to create and approve pull requests*.
+7. `gh label create agent`
 
 ## Try it
 
