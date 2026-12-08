@@ -5,7 +5,7 @@ Demo: an agent implements an issue and opens the PR itself. Copilot code review 
 ```
 issue + label "agent"
    └─ issue-implement (gh aw)  → code + tests, PR → feature/pricing-v2 (auto-merge on)
-        └─ ruleset on feature/**: 1 approval required + Copilot code review auto-requested
+        └─ ruleset on feature/pricing-v2: 1 approval required + Copilot code review auto-requested
              └─ Copilot approves → GitHub auto-merges into feature/pricing-v2
 ```
 
@@ -21,7 +21,7 @@ issue + label "agent"
 
 1. **Repo settings → General:** enable *Allow auto-merge* and *Automatically delete head branches*.
 2. **Branch** `feature/pricing-v2`, created from `main`.
-3. **Ruleset** `feature-branches` (target `refs/heads/feature/**`):
+3. **Ruleset** `feature-branches` (target exactly `refs/heads/feature/pricing-v2`, not `feature/**`, because the agent's own head branch must stay pushable):
    - *Require a pull request before merging*, 1 approval
    - *Automatically request Copilot code review* (with *Review new pushes*)
 4. **Settings → Copilot → Code review → Approvals:**

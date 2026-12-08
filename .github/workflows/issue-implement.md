@@ -31,7 +31,7 @@ steps:
 
 tools:
   edit:
-  bash: ["python -m pytest -q", "python -m pytest", "git status", "git diff"]
+  bash: ["python -m pytest -q", "python -m pytest*", "python3 -m pytest*", "git status", "git diff*"]
   github:
     toolsets: [repos, issues]
 
