@@ -24,7 +24,7 @@ checkout:
   ref: feature/pricing-v2
 
 steps:
-  - uses: actions/setup-python@v6
+  - uses: actions/setup-python@v7
     with:
       python-version: "3.12"
   - run: pip install pytest==8.3.3
@@ -36,6 +36,8 @@ tools:
     toolsets: [repos, issues]
 
 safe-outputs:
+  # PAT: the bot can't request a Copilot review, and its PRs don't trigger CI or ruleset auto-review
+  github-token: ${{ secrets.GH_AW_PR_TOKEN }}
   create-pull-request:
     base-branch: feature/pricing-v2
     draft: false          # Copilot review and auto-merge skip drafts

@@ -29,7 +29,8 @@ issue + label "agent"
    - Optional *Limit approvals to certain file paths*, e.g. `src/**` and `tests/**`. Copilot can then only approve PRs that touch these paths.
 5. **Org repos:** the org/enterprise policy *Count Copilot approvals toward merge requirements* must be on for this repo.
 6. **Settings → Actions → General:** enable *Allow GitHub Actions to create and approve pull requests*.
-7. `gh label create agent`
+7. **Secret `GH_AW_PR_TOKEN`:** a fine-grained PAT for this repo, with *Contents* R/W, *Pull requests* R/W and *Issues* R/W. The `github-actions` bot can't request a Copilot review (no Copilot license, and GitHub drops the request without an error), and its PRs don't trigger CI or ruleset auto-review. With the PAT, the PR comes from you and Copilot approves it.
+8. `gh label create agent`
 
 ## Try it
 
@@ -46,7 +47,8 @@ Then watch the run, the PR, the Copilot review and the merge into `feature/prici
 | Pitfall | Fix here |
 |---|---|
 | Copilot code review and auto-merge skip draft PRs (gh-aw default is `draft: true`) | `draft: false` |
-| PRs created with `GITHUB_TOKEN` don't trigger `ci.yml`, so a required `test` check would wait forever | The ruleset doesn't require the check. To require it, add the secret `GH_AW_CI_TRIGGER_TOKEN` (fine-grained PAT, Contents R/W) |
+| PR created by `github-actions[bot]` gets no Copilot review: the review request is dropped without an error and ruleset auto-review doesn't fire | `safe-outputs.github-token: ${{ secrets.GH_AW_PR_TOKEN }}` plus `reviewers: [copilot]` |
+| PRs created with `GITHUB_TOKEN` don't trigger `ci.yml` | Solved by the same PAT. You could now also make `test` a required check |
 | Copilot leaves comments instead of approving | No merge. The PR waits for a human, which is what you want |
 | gh-aw marks the PR *caution* (threat detection or protected files) | Auto-merge stays off |
 | Changes to `.github/` count as protected files | The agent only changes `src/` and `tests/` |
