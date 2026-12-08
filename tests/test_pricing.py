@@ -1,6 +1,6 @@
 import pytest
 
-from src.pricing import apply_discount, subtotal
+from src.pricing import apply_discount, shipping, subtotal
 
 
 def test_subtotal():
@@ -18,3 +18,20 @@ def test_apply_discount():
 def test_apply_discount_rejects_invalid_percent():
     with pytest.raises(ValueError):
         apply_discount(100, 120)
+
+
+def test_shipping_below_threshold():
+    assert shipping(49.99) == 4.95
+
+
+def test_shipping_at_threshold():
+    assert shipping(50) == 0
+
+
+def test_shipping_above_threshold():
+    assert shipping(75) == 0
+
+
+def test_shipping_rejects_negative_subtotal():
+    with pytest.raises(ValueError):
+        shipping(-1)
