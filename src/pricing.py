@@ -11,3 +11,10 @@ def apply_discount(amount, percent):
     if not 0 <= percent <= 100:
         raise ValueError("percent must be between 0 and 100")
     return round(amount * (1 - percent / 100), 2)
+
+
+def shipping(subtotal):
+    """Flat shipping fee: 4.95 below 50, free (0) from 50 onward."""
+    if subtotal < 0:
+        raise ValueError("subtotal must not be negative")
+    return 0 if subtotal >= 50 else 4.95
