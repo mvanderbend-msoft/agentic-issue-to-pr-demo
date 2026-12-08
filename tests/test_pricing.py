@@ -1,6 +1,6 @@
 import pytest
 
-from src.pricing import add_vat, apply_discount, bulk_discount, shipping, subtotal
+from src.pricing import add_vat, apply_discount, bulk_discount, format_eur, shipping, subtotal
 
 
 def test_subtotal():
@@ -95,3 +95,23 @@ def test_bulk_discount_zero():
 def test_bulk_discount_rejects_negative_quantity():
     with pytest.raises(ValueError):
         bulk_discount(-1)
+
+
+def test_format_eur_basic():
+    assert format_eur(1234.5) == "EUR 1,234.50"
+
+
+def test_format_eur_negative():
+    assert format_eur(-5) == "EUR -5.00"
+
+
+def test_format_eur_zero():
+    assert format_eur(0) == "EUR 0.00"
+
+
+def test_format_eur_rounds_to_two_decimals():
+    assert format_eur(19.999) == "EUR 20.00"
+
+
+def test_format_eur_large_number():
+    assert format_eur(1234567.891) == "EUR 1,234,567.89"
