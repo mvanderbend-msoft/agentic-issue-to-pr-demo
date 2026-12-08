@@ -34,6 +34,15 @@ def bulk_discount(quantity):
     return 0
 
 
+def format_eur(amount):
+    """Format `amount` as a euro string, e.g. 'EUR 1,234.50'.
+
+    Always shows 2 decimals and a comma thousands separator.
+    Negative amounts are formatted like 'EUR -5.00'.
+    """
+    return f"EUR {amount:,.2f}"
+
+
 def add_vat(amount, rate=21):
     """Return `amount` including VAT at `rate` percent, rounded to 2 decimals."""
     if amount < 0:
