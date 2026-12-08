@@ -31,7 +31,7 @@ steps:
 
 tools:
   edit:
-  bash: ["python -m pytest -q", "python -m pytest*", "python3 -m pytest*", "pytest*", "cd*", "tail*", "ls*", "cat*", "which*", "git status", "git diff*"]
+  bash: ["pytest*", "cd*", "tail*", "ls*", "cat*", "git status", "git diff*"]  # Copilot CLI matches on the first word: shell(pytest:*)
   github:
     toolsets: [repos, issues]
 
@@ -67,7 +67,7 @@ Implement issue #${{ github.event.issue.number }} in ${{ github.repository }}.
 - Make the smallest change that fully solves the issue. Follow the existing style.
 - Add or update tests in `tests/` for the new behaviour, including edge cases.
 - Validate inputs the same way the existing functions do.
-- Run exactly `python -m pytest -q` (you are already in the repo root; no `cd`, pipes or `tail`) and fix failures until all tests pass.
+- Run exactly `pytest -q` (not `python -m pytest`, which is blocked; no `cd`, pipes or `tail`) and fix failures until all tests pass.
 
 ## 3. Open the pull request
 Call `create_pull_request` with:

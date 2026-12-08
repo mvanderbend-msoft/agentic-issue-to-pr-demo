@@ -53,6 +53,6 @@ Then watch the run, the PR, the Copilot review and the merge into `feature/prici
 | gh-aw marks the PR *caution* (threat detection or protected files) | Auto-merge stays off |
 | The agent names its work branch `feature/...` and the `feature/**` ruleset blocks the push. gh-aw then falls back to an issue | `allowed-branches: ["agent/*"]` plus a prompt rule: work branches are `agent/<topic>` |
 | `Closes #N` doesn't close the issue, because GitHub only closes issues on merges into the default branch | The issue closes when `feature/pricing-v2` merges into `main` |
-| The agent chains `cd … && pytest | tail` and gets blocked, so it can't run the tests | Allow `cd`, `tail` and so on in `tools.bash`, and tell it to run exactly `python -m pytest -q` |
+| The agent can't run the tests: Copilot CLI matches shell permissions on the first word, so `python -m pytest` never matches | Allow `pytest*` (becomes `shell(pytest:*)`) plus `cd`/`tail`, add `pythonpath` in `pyproject.toml`, and have the agent run `pytest -q` |
 | Another agent PR merges while this agent works: "Bundle prerequisites are unavailable" | `allow-full-history-fetch: true` |
 | Changes to `.github/` count as protected files | The agent only changes `src/` and `tests/` |
