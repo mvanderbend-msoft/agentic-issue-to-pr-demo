@@ -13,6 +13,15 @@ def apply_discount(amount, percent):
     return round(amount * (1 - percent / 100), 2)
 
 
+def add_vat(amount, rate=21):
+    """Return the amount including VAT at the given rate (percent), rounded to 2 decimals."""
+    if amount < 0:
+        raise ValueError("amount must not be negative")
+    if not 0 <= rate <= 100:
+        raise ValueError("rate must be between 0 and 100")
+    return round(amount * (1 + rate / 100), 2)
+
+
 def shipping(subtotal):
     """Flat shipping fee: 4.95 below 50, free (0) from 50 onward."""
     if subtotal < 0:

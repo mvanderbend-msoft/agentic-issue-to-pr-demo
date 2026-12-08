@@ -1,6 +1,6 @@
 import pytest
 
-from src.pricing import apply_discount, shipping, subtotal
+from src.pricing import add_vat, apply_discount, shipping, subtotal
 
 
 def test_subtotal():
@@ -39,3 +39,30 @@ def test_shipping_zero_subtotal():
 def test_shipping_rejects_negative_subtotal():
     with pytest.raises(ValueError):
         shipping(-1)
+
+
+def test_add_vat_default_rate():
+    assert add_vat(100) == 121.0
+
+
+def test_add_vat_custom_rate():
+    assert add_vat(100, 10) == 110.0
+
+
+def test_add_vat_rounds_to_2_decimals():
+    assert add_vat(19.99, 21) == 24.19
+
+
+def test_add_vat_rejects_negative_amount():
+    with pytest.raises(ValueError):
+        add_vat(-1)
+
+
+def test_add_vat_rejects_rate_below_0():
+    with pytest.raises(ValueError):
+        add_vat(100, -1)
+
+
+def test_add_vat_rejects_rate_above_100():
+    with pytest.raises(ValueError):
+        add_vat(100, 101)
