@@ -150,6 +150,15 @@ def test_shipping_exactly_at_threshold_is_free():
     assert cart.totals()["shipping"] == 0
 
 
+def test_shipping_is_free_at_multiline_threshold_with_float_prices():
+    cart = Cart()
+    cart.add("SKU1", 16.15, 3)
+    cart.add("SKU2", 1.55, 1)
+    totals = cart.totals()
+    assert totals["subtotal"] == 50.0
+    assert totals["shipping"] == 0
+
+
 def test_shipping_above_threshold_is_free():
     cart = Cart()
     cart.add("SKU1", 75.0, 1)
@@ -193,3 +202,20 @@ def test_totals_with_coupon_and_shipping_combination():
     assert totals["shipping"] == 4.95
     assert totals["vat"] == round((27 + 4.95) * 0.21, 2)
     assert totals["total"] == round(27 + 4.95 + totals["vat"], 2)
+
+
+def test_totals_with_coupon_reconcile_rounded_components():
+    cart = Cart()
+    cart.add("SKU1", 10.04)
+    cart.apply_coupon("SAVE10")
+    totals = cart.totals()
+    assert totals == {
+        "subtotal": 10.04,
+        "discount": 1.00,
+        "shipping": 4.95,
+        "vat": 2.94,
+        "total": 16.93,
+    }
+    assert totals["total"] == sum(
+        totals[key] for key in ("subtotal", "shipping", "vat")
+    ) - totals["discount"]

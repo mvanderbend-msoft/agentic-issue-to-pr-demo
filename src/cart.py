@@ -1,10 +1,13 @@
 """Shopping cart module combining the pricing helpers into checkout totals."""
 
+from decimal import Decimal
+
 from src.pricing import subtotal as _subtotal
 
-_SHIPPING_FEE = 4.95
-_SHIPPING_THRESHOLD = 50
-_VAT_RATE = 21
+_CENT = Decimal("0.01")
+_SHIPPING_FEE = Decimal("4.95")
+_SHIPPING_THRESHOLD = Decimal("50.00")
+_VAT_RATE = Decimal("0.21")
 
 _COUPONS = {"SAVE10", "FIVEOFF"}
 
@@ -67,28 +70,39 @@ class Cart:
 
     def totals(self):
         """Return a dict with subtotal, discount, shipping, vat and total."""
-        subtotal = _subtotal(self._items())
+        subtotal = Decimal(
+            str(
+                _subtotal(
+                    (Decimal(str(price)), quantity)
+                    for price, quantity in self._items()
+                )
+            )
+        ).quantize(_CENT)
 
         if self._coupon == "SAVE10":
-            discount = subtotal * 0.10
+            discount = (subtotal * Decimal("0.10")).quantize(_CENT)
         elif self._coupon == "FIVEOFF":
-            discount = min(5.00, subtotal)
+            discount = min(Decimal("5.00"), subtotal)
         else:
-            discount = 0.0
+            discount = Decimal("0.00")
 
         net = subtotal - discount
         if not self._lines:
-            shipping = 0.0
+            shipping = Decimal("0.00")
         else:
-            shipping = _SHIPPING_FEE if net < _SHIPPING_THRESHOLD else 0.0
+            shipping = (
+                _SHIPPING_FEE
+                if net < _SHIPPING_THRESHOLD
+                else Decimal("0.00")
+            )
         taxable = net + shipping
-        vat = taxable * (_VAT_RATE / 100)
+        vat = (taxable * _VAT_RATE).quantize(_CENT)
         total = net + shipping + vat
 
         return {
-            "subtotal": round(subtotal, 2),
-            "discount": round(discount, 2),
-            "shipping": round(shipping, 2),
-            "vat": round(vat, 2),
-            "total": round(total, 2),
+            "subtotal": float(subtotal),
+            "discount": float(discount),
+            "shipping": float(shipping),
+            "vat": float(vat),
+            "total": float(total),
         }
