@@ -1,6 +1,6 @@
 import pytest
 
-from src.pricing import add_vat, apply_discount, shipping, subtotal
+from src.pricing import add_vat, apply_discount, bulk_discount, shipping, subtotal
 
 
 def test_subtotal():
@@ -66,3 +66,32 @@ def test_add_vat_rejects_rate_below_zero():
 def test_add_vat_rejects_rate_above_hundred():
     with pytest.raises(ValueError):
         add_vat(100, 101)
+
+
+def test_bulk_discount_below_ten():
+    assert bulk_discount(9) == 0
+
+
+def test_bulk_discount_at_ten():
+    assert bulk_discount(10) == 5
+
+
+def test_bulk_discount_between_ten_and_fifty():
+    assert bulk_discount(49) == 5
+
+
+def test_bulk_discount_at_fifty():
+    assert bulk_discount(50) == 10
+
+
+def test_bulk_discount_above_fifty():
+    assert bulk_discount(100) == 10
+
+
+def test_bulk_discount_zero():
+    assert bulk_discount(0) == 0
+
+
+def test_bulk_discount_rejects_negative_quantity():
+    with pytest.raises(ValueError):
+        bulk_discount(-1)
